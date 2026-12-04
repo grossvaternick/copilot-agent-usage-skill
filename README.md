@@ -40,4 +40,6 @@ This repository is structured as a Copilot custom skill plugin and includes:
 
 ## License
 
-Refer to any license file in the repository root or `.github/` directory for licensing details.
+This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
+
+You are free to use, modify, and distribute this software with attribution.
