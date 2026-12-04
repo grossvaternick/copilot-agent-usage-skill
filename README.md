@@ -22,6 +22,23 @@ Use this skill when you need to:
 
 > **Note**: This skill is designed for workspace-level insights only. For account-wide billing and usage, refer to your GitHub Copilot settings.
 
+## Agent Usage Report
+
+Here's a sample of the usage analytics this skill provides:
+
+### Monthly Overview
+![Agent usage report - monthly totals and program discounts](./img/agent_usage.png)
+
+### Detailed Breakdowns
+The skill provides comprehensive breakdowns by multiple dimensions:
+
+![Agent usage breakdown by day, developer, agent, model, work item, and task](./img/agent_usage_1.png)
+
+### Price and Model Changes
+Track model pricing updates and newly available AI models:
+
+![Agent usage showing task details and price table changes](./img/agent_usage_2.png)
+
 ## Development
 
 This repository is structured as a Copilot custom skill plugin and includes:
