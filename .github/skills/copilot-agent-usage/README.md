@@ -42,7 +42,12 @@ only if every repository matching that prefix belongs in this report.
 The reporter reads `~/.copilot/session-store.db` and `~/.copilot/session-state`
 locally. It writes the report index, monthly Markdown summaries, and per-developer
 CSV ledgers under `reports/copilot-agent-usage` when run through the skill or
-with the commands above. Use `--help` to see all CLI options. The reporter does not
+with the commands above. Each successful run also rebuilds `dashboard.html` from
+the same merged ledgers, including retained calls and all available months.
+The dashboard header shows the last report generation time in UTC, refreshed
+on every successful run even when usage totals are unchanged. Open it locally
+to explore usage; reload an already-open browser tab after rerunning the
+reporter to see the updated data and timestamp. Use `--help` to see all CLI options. The reporter does not
 stage, commit, push, or install hooks. Use a separate output directory per workspace:
 existing ledgers are retained when you rerun the report.
 
