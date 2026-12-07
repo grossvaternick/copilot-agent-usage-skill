@@ -18,6 +18,7 @@ import calendar
 import copy
 import csv
 import getpass
+import html
 import io
 import json
 import re
@@ -864,12 +865,32 @@ def write_summaries(output: Path, book: PriceBook, budget: Budget | None = None,
     changed = []
     for month, rows in month_rows.items():
         path = output / f"{month}.md"
-        if write_if_changed(path, monthly_markdown(month, rows, book, budget, now, releases, project)):
+        if write_if_changed(path, monthly_markdown(month, rows, book, budget, now, releases, md_escape(project))):
             changed.append(path)
     if write_if_changed(output / "README.md",
-                        index_markdown(month_rows, book, project, (output / "methodology.md").is_file())):
+                        index_markdown(month_rows, book, md_escape(project), (output / "methodology.md").is_file())):
         changed.append(output / "README.md")
+    changed += write_dashboard(output, month_rows, book, project, now)
     return changed
+
+
+def write_dashboard(output: Path, month_rows: dict[str, list[dict]], book: PriceBook,
+                    project: str, now: datetime | None = None) -> list[Path]:
+    template = Path(__file__).resolve().parent.parent / "dashboard-template.html"
+    updated = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    rows = [{**row, "wi": (row.get("work_items") or "").split()}
+            for month in sorted(month_rows) for row in month_rows[month]]
+    replacements = {
+        "__PROJECT__": html.escape(project),
+        "__USD__": json.dumps(book.usd_per_credit),
+        "__DATA__": json.dumps(rows, separators=(",", ":")).replace("<", "\\u003c"),
+        "__UPDATED_ISO__": updated.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "__UPDATED__": updated.strftime("%Y-%m-%d %H:%M:%S UTC"),
+    }
+    content = re.sub(r"__PROJECT__|__USD__|__DATA__|__UPDATED_ISO__|__UPDATED__",
+                     lambda match: replacements[match.group()], template.read_text(encoding="utf-8"))
+    path = output / "dashboard.html"
+    return [path] if write_if_changed(path, content) else []
 
 
 def docs_markdown_url(page_url: str) -> str:
@@ -1098,7 +1119,7 @@ def main(argv: list[str] | None = None) -> int:
     args = create_parser().parse_args(argv)
     workspace_root = args.workspace_root.resolve()
     output = args.output or workspace_root / "reports" / "agent-usage"
-    project = md_escape(args.project_name or workspace_root.name or "this workspace")
+    project = args.project_name or workspace_root.name or "this workspace"
     prices_path = args.prices or output / "model-prices.json"
     if not args.db.is_file():
         print(f"Copilot session store not found: {args.db}", file=sys.stderr)
