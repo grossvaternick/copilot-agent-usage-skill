@@ -18,6 +18,7 @@ import calendar
 import copy
 import csv
 import getpass
+import html
 import io
 import json
 import re
@@ -408,7 +409,7 @@ def collect_rows(db_path: Path, session_state: Path, book: PriceBook, workspace_
         })
     return rows
 
-
+ 
 def fallback_details(record: dict) -> list:
     """Approximate a token breakdown when the store has no token_details_json."""
     cache_read = int(record["cache_read_tokens"] or 0)
@@ -869,7 +870,31 @@ def write_summaries(output: Path, book: PriceBook, budget: Budget | None = None,
     if write_if_changed(output / "README.md",
                         index_markdown(month_rows, book, project, (output / "methodology.md").is_file())):
         changed.append(output / "README.md")
+    if month_rows and write_if_changed(output / "dashboard.html", dashboard_html(month_rows, book, project, releases)):
+        changed.append(output / "dashboard.html")
     return changed
+
+
+DASHBOARD_FIELDS = ("date", "developer", "project", "session_id", "agent", "agent_kind", "initiator",
+                    "model", "input_tokens", "cache_read_tokens", "cache_write_tokens", "output_tokens",
+                    "total_tokens", "list_credits", "discount_credits", "charged_credits", "duration_ms",
+                    "timestamp_utc")
+DASHBOARD_TEMPLATE = Path(__file__).parent.parent / "dashboard-template.html"
+
+
+def dashboard_html(month_rows: dict[str, list[dict]], book: PriceBook, project: str,
+                   releases: list[Release] | None = None) -> str:
+    """Self-contained dashboard; includes the session task and attributed Azure Boards IDs."""
+    data = []
+    for rows in month_rows.values():
+        for row in rows:
+            item = {name: row[name] for name in DASHBOARD_FIELDS}
+            item["task"] = row["task"]
+            item["wi"] = work_item_attribution(row, releases)[0]
+            data.append(item)
+    payload = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
+    return (DASHBOARD_TEMPLATE.read_text(encoding="utf-8").replace("__PROJECT__", html.escape(project.replace("\\|", "|")))
+            .replace("__USD__", repr(float(book.usd_per_credit))).replace("__DATA__", payload))
 
 
 def docs_markdown_url(page_url: str) -> str:
@@ -1158,3 +1183,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+ 

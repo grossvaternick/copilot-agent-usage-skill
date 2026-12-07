@@ -1,6 +1,6 @@
 ---
 title: Portable GitHub Copilot agent usage report
-description: Run the local Copilot usage reporter in a workspace
+description: Run the local Copilot usage reporter in another workspace without the MonitoringEasy pipeline.
 ---
 
 ## Set up another workspace
@@ -40,7 +40,12 @@ also include sessions from other clones, pass `--repository-prefix OWNER/REPO`
 only if every repository matching that prefix belongs in this report.
 
 The reporter reads `~/.copilot/session-store.db` and `~/.copilot/session-state`
-locally. It writes the report index, monthly Markdown summaries, and per-developer
+locally. It writes the report index, a self-contained interactive `dashboard.html` (open it in a
+browser: switch between credits, USD, tokens and calls; filter by month, date range, developer,
+model, agent and kind, or click any bar, legend entry, day, weekday or heatmap cell to drill down; view stacked daily
+and cumulative charts, a weekday/hour heatmap, by-work-item (PBI) and by-task breakdowns and a sortable session table; export the filtered
+rows as CSV; light and dark themes; it embeds per-call token and
+credit figures plus session task titles and Azure Boards IDs, so keep it local), monthly Markdown summaries, and per-developer
 CSV ledgers under `reports/copilot-agent-usage` when run through the skill or
 with the commands above. Use `--help` to see all CLI options. The reporter does not
 stage, commit, push, or install hooks. Use a separate output directory per workspace:
@@ -51,7 +56,8 @@ IDs. In a Git workspace, add `/reports/copilot-agent-usage/` to the repository's
 local exclude file before the first run. Find that file with
 `git rev-parse --git-path info/exclude` from the repository root. This rule
 assumes the workspace and repository roots are the same; otherwise use the
-report path relative to the repository root. Ignore rules do not protect files Git already tracks.
+report path relative to the repository root. MonitoringEasy already ignores this
+directory. Ignore rules do not protect files Git already tracks.
 
 Review reports before sharing them. The optional price refresh requests public
 GitHub Docs pages; it does not send session data.
