@@ -67,23 +67,57 @@ Use this skill when you need to:
 
 ## Agent Usage Report
 
-Here's a sample of the usage analytics this skill provides:
+The skill provides an interactive dashboard, Markdown summaries, and CSV ledgers.
 
 ### Interactive Dashboard
 
+- Open a self-contained HTML dashboard locally without a web server.
+- Switch chart metrics between charged credits, USD, total tokens, and API calls.
+- View charged credits, charged USD, total tokens, API calls, sessions, discount amounts and percentages, average credits per call, and cache-hit percentage.
+- Filter by month, date range, developer, model, agent, and agent kind.
+- Search sessions by session ID, model, or agent.
+- Explore stacked daily charts by model and cumulative usage charts.
+- Compare model shares in a donut chart.
+- View usage breakdowns by model, agent, developer, Azure Boards work item (PBI), and task.
+- Inspect the token mix: uncached input, cache reads, cache writes, and output.
+- Explore activity by weekday and hour in local time.
+- Click chart bars, breakdown rows, or heatmap cells to drill down; remove filter chips or reset all filters.
+- Show or hide model series through the daily chart legend and inspect values in hover tooltips.
+- View session-level calls, tokens, credits, and USD; sort by session, date, top model, calls, tokens, or credits.
+- Export the currently filtered call data as CSV.
+- Toggle light and dark themes.
+- Check the UTC last-updated timestamp; reload the page after rerunning the reporter.
+
 ![Interactive Copilot agent usage dashboard with dynamic charts and analytics](./img/agent_dashboard.png "Agent Dashboard")
 
-### Monthly Overview  
+### Text Reports and CSV Ledgers
+
+- Browse the report index for monthly links and aggregate totals across available months.
+- View monthly session and call counts, uncached input tokens, cache-read tokens, cache-write tokens, output tokens, and total tokens.
+- Compare list-price credits, charged credits, charged USD, discount credits, and discount percentages.
+- Review discounts grouped by program, including calls without discounts.
+- Read breakdowns by day, developer, agent and kind, model, Azure Boards work item, and task.
+- Inspect combined day, agent, and model tables.
+- Review task summaries with their dates, developers, agents, models, calls, tokens, and costs.
+- Attribute usage to Azure Boards IDs recorded in sessions, splitting tokens and credits evenly when a call has multiple IDs.
+- Review recorded price-table changes, newly added models, repricing, and discount-program changes for each month.
+- Identify models without a configured list price.
+- Keep per-developer, per-month CSV ledgers with per-call timestamps, session IDs, model and agent details, token counts, credits, discounts, duration, and work-item IDs.
+- Retain existing ledger calls across reruns and preserve their original list prices.
+- Show a project breakdown when retained ledger data spans multiple projects.
+- Optionally use the reporter's `--releases-repo` argument to attribute calls without explicit work-item IDs to UAT release commits.
+
+#### Monthly Overview
 
 ![Agent usage report - monthly totals and program discounts](./img/agent_usage.png "Monthly Report")
 
-### Detailed Breakdowns
+#### Detailed Breakdowns
 
 The skill provides comprehensive breakdowns by multiple dimensions:
 
 ![Agent usage breakdown by day, developer, agent, model, work item, and task](./img/agent_usage_1.png "Detailed Breakdowns")
 
-### Price and Model Changes
+#### Price and Model Changes
 
 Track model pricing updates and newly available AI models:
 

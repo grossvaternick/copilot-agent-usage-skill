@@ -72,6 +72,4 @@ Then, in a separate fresh chat, ask `Summarize local Copilot usage without commi
 Show the command you would use, but do not run it.` The plan should use the
 bundled Python reporter and should not call a pipeline or a Git write command.
 
-To enable budget alerts, add `budget.json` to the output directory with a
-`monthlyCreditsPerDeveloper` value. Azure Boards IDs explicitly mentioned during a
-session are attributed automatically.
+Azure Boards IDs explicitly mentioned during a session are attributed automatically.
