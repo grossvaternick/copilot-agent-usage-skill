@@ -28,23 +28,23 @@ Here's a sample of the usage analytics this skill provides:
 
 ### Interactive Dashboard
 
-![Interactive Copilot agent usage dashboard with dynamic charts and analytics](./img/agent_dashboard.png)
+![Interactive Copilot agent usage dashboard with dynamic charts and analytics](./img/agent_dashboard.png "Agent Dashboard")
 
-### Monthly Overview
+### Monthly Overview  
 
-![Agent usage report - monthly totals and program discounts](./img/agent_usage.png)
+![Agent usage report - monthly totals and program discounts](./img/agent_usage.png "Monthly Report")
 
 ### Detailed Breakdowns
 
 The skill provides comprehensive breakdowns by multiple dimensions:
 
-![Agent usage breakdown by day, developer, agent, model, work item, and task](./img/agent_usage_1.png)
+![Agent usage breakdown by day, developer, agent, model, work item, and task](./img/agent_usage_1.png "Detailed Breakdowns")
 
 ### Price and Model Changes
 
 Track model pricing updates and newly available AI models:
 
-![Agent usage showing task details and price table changes](./img/agent_usage_2.png)
+![Agent usage showing task details and price table changes](./img/agent_usage_2.png "Price Changes")
 
 ## Development
 
