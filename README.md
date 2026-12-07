@@ -47,9 +47,60 @@ This repository is structured as a Copilot custom skill plugin and includes:
 
 ## Getting Started
 
-1. Clone or download this repository
-2. Add it to your VS Code Copilot extensions
-3. Use the skill within your Copilot conversations
+### Step 1: Copy the Skill Folder
+
+Copy the skill folder (`.github/skills/copilot-agent-usage`) from this repository to your Copilot extensions directory. The skill contains all the necessary scripts and configurations to track and report your Copilot usage.
+
+**Location:**
+- Source: `{repository}/.github/skills/copilot-agent-usage/`
+- Target: Your Copilot custom extensions folder (typically in VS Code's plugin directory)
+
+### Step 2: Verify Skill Discovery
+
+Open VS Code and check that the skill is discovered:
+1. Open the **Command Palette** (`Ctrl+Shift+P` or `Cmd+Shift+P`)
+2. Search for and run: **Copilot: List Custom Skills** or **Copilot: Show Loaded Skills**
+3. Confirm that **copilot-agent-usage** appears in the list of available skills
+
+**Expected skill name:** `copilot-agent-usage`
+
+### Step 3: Run the Skill
+
+Invoke the skill in your Copilot chat:
+1. Open Copilot in VS Code
+2. Type: `/copilot-agent-usage`
+3. The skill will automatically:
+   - Analyze your local Copilot session data
+   - Generate a usage report with token counts, AI Credits, and cost analysis
+   - Save the report to `reports/copilot-agent-usage/` in your workspace
+
+The report includes:
+- **Monthly summaries** (`2026-12.md`, etc.)
+- **Detailed CSV data** (token breakdown by agent, model, and work item)
+- **Index file** (`README.md`) linking all available months
+
+### Full Workflow Example
+
+```
+1. Copy .github/skills/copilot-agent-usage → Your Copilot extensions
+2. Restart VS Code
+3. Verify skill appears in Copilot: List Custom Skills
+4. Open Copilot chat and run: /copilot-agent-usage
+5. Reports are generated in: {workspace}/reports/copilot-agent-usage/
+```
+
+## Requirements
+
+- **Python 3.11 or later** (for the bundled usage reporter)
+- **VS Code with Copilot extension** (for skill discovery and execution)
+- **Local session store** (automatically available with Copilot installed)
+
+## Notes
+
+- The skill operates **read-only** on your session data — no information is uploaded or shared
+- Reports are generated **locally** in your workspace under `reports/copilot-agent-usage/`
+- Usage pricing uses **cached data** from GitHub Docs (no session data is transmitted)
+- Use `--refresh-prices` with the reporter script to fetch the latest pricing if needed
 
 ## Author
 
