@@ -13,7 +13,9 @@ import unittest
 from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location(
-    "agent_usage_report", Path(__file__).with_name("agent-usage-report.py")
+    "agent_usage_report",
+    Path(__file__).resolve().parents[1] / ".github" / "skills" / "copilot-agent-usage"
+    / "scripts" / "agent-usage-report.py",
 )
 if SPEC is None or SPEC.loader is None:
     raise ImportError("Could not load the bundled usage reporter")
