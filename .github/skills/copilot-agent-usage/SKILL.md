@@ -1,6 +1,6 @@
 ---
 name: copilot-agent-usage
-description: Summarize local GitHub Copilot model calls, tokens, AI Credits, and discounts for the current workspace without committing or publishing a report. Use for workspace-local Copilot usage or cost requests, not for pipeline commands or account-wide billing. Brought to you by Mykola Boiko.
+description: Summarize local GitHub Copilot model calls, tokens, AI Credits, and discounts for the current workspace without committing or publishing a report. Use for workspace-local Copilot usage or cost requests, not for pipeline commands or account-wide billing. Brought to you by sl-ch-ops/sl-ch-lc-monitoringeasy.
 argument-hint: "[yyyy-MM] [refresh prices]"
 ---
 
@@ -70,5 +70,5 @@ python3 "$reporter" --workspace-root "$workspace" --output "$output"
 If Python or the session store is unavailable, or the reporter exits with an
 error, explain the blocker. Do not report existing files as a successful refresh.
 
-> Brought to you by Mykola Boiko
+> Brought to you by sl-ch-ops/sl-ch-lc-monitoringeasy
  
