@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copilot agent usage - __PROJECT__</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--fg:#14181f;--mut:#667085;--bd:#e4e7ee;--ac:#4f6bff;--sh:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.05);--r:14px}
+[data-theme=dark]{--bg:#0b0e14;--card:#141923;--fg:#e8ecf3;--mut:#8b94a7;--bd:#232a38;--ac:#7c93ff;--sh:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.3)}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 Inter,system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);padding:14px 28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h1{font-size:18px;margin:0;font-weight:650;letter-spacing:-.01em}h1 small{color:var(--mut);font-weight:400;margin-left:8px}
+h2{font-size:13px;margin:0 0 12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between;align-items:center}
+main{padding:24px 28px 48px;display:grid;gap:18px;max-width:1500px;margin:auto}
+.bar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+label{color:var(--mut);font-size:11px;display:flex;flex-direction:column;gap:3px;font-weight:500}
+select,input,button{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;outline:none}
+select:focus,input:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+button{cursor:pointer;transition:.15s}button:hover{border-color:var(--ac)}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;border-radius:0;background:none;padding:6px 12px;color:var(--mut)}
+.seg button.on{background:var(--ac);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;min-height:4px}
+.chip{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer}
+.chip:after{content:" \00d7"}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sh);min-width:0}
+.kpi b{display:block;font-size:26px;font-weight:650;letter-spacing:-.02em}.kpi span{color:var(--mut);font-size:12px}
+.kpi svg{width:100%;height:28px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px}
+.row{display:grid;grid-template-columns:minmax(90px,170px) 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:12px;cursor:pointer;border-radius:6px;padding:2px 4px}
+.row:hover{background:color-mix(in srgb,var(--ac) 8%,transparent)}.row.sel{background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.row .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tasks .row{grid-template-columns:minmax(220px,55%) 1fr auto}
+.tasks .row .l{white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.3}
+.row .t{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}.row .t i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.row .v{color:var(--mut);font-variant-numeric:tabular-nums}
+svg.ch{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:10px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12px}
+.legend span{cursor:pointer;display:inline-flex;align-items:center;gap:5px;opacity:1}.legend span.off{opacity:.35}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.donut svg{width:170px;height:170px}
+#tip{position:fixed;pointer-events:none;background:#101828;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;z-index:20;opacity:0;transition:opacity .1s;max-width:300px;white-space:pre-line;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.heat{display:grid;grid-template-columns:34px repeat(24,1fr);gap:3px;font-size:10px;color:var(--mut)}
+.heat div.c{aspect-ratio:1;border-radius:4px;background:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th.s,td.s{text-align:left}
+th{cursor:pointer;color:var(--mut);font-weight:600;user-select:none}th:hover{color:var(--ac)}
+tr:hover td{background:color-mix(in srgb,var(--ac) 6%,transparent)}
+.tw{overflow:auto;max-height:420px}.empty{color:var(--mut);padding:20px;text-align:center}
+</style></head><body>
+<header>
+<h1>Copilot agent usage<small>__PROJECT__</small></h1>
+<div class="bar-row">
+<div class="seg" id="metric"><button data-m="credits" class="on">Credits</button><button data-m="usd">USD</button><button data-m="tokens">Tokens</button><button data-m="calls">Calls</button></div>
+<button id="theme" title="Toggle theme">&#9680;</button>
+<button id="csv">Export CSV</button>
+<button id="reset">Reset</button>
+</div></header>
+<main>
+<div class="card"><div class="bar-row">
+<label>Month<select id="fMonth"></select></label>
+<label>From<input type="date" id="fFrom"></label>
+<label>To<input type="date" id="fTo"></label>
+<label>Developer<select id="fDev"></select></label>
+<label>Model<select id="fModel"></select></label>
+<label>Agent<select id="fAgent"></select></label>
+<label>Kind<select id="fKind"></select></label>
+<label>Search sessions<input id="fQ" placeholder="session id, model..."></label>
+</div><div class="chips" id="chips"></div></div>
+<div class="kpis" id="kpis"></div>
+<div class="card"><h2><span id="dailyTitle">Per day</span><span style="text-transform:none;letter-spacing:0;font-weight:400">click a bar to filter to a day</span></h2>
+<svg class="ch" id="daily" viewBox="0 0 960 280"></svg><div class="legend" id="dLegend"></div></div>
+<div class="grid">
+<div class="card"><h2>Cumulative</h2><svg class="ch" id="cum" viewBox="0 0 480 220"></svg></div>
+<div class="card"><h2>Share by model</h2><div class="donut"><svg id="donut" viewBox="0 0 120 120"></svg><div class="legend" id="donutLegend" style="flex-direction:column"></div></div></div>
+<div class="card"><h2>By model</h2><div id="byModel"></div></div>
+<div class="card"><h2>By agent</h2><div id="byAgent"></div></div>
+<div class="card"><h2>By developer</h2><div id="byDev"></div></div>
+<div class="card"><h2>By work item (PBI)<span style="text-transform:none;letter-spacing:0;font-weight:400">click to filter</span></h2><div id="byWi"></div></div>
+<div class="card tasks" style="grid-column:span 2">
+<h2>By task (session)<span style="text-transform:none;letter-spacing:0;font-weight:400">click to filter</span></h2><div id="byTask"></div></div>
+<div class="card"><h2>Token mix</h2><div id="byTok"></div></div>
+</div>
+<div class="card"><h2>Activity by weekday and hour (local time)<span style="text-transform:none;letter-spacing:0;font-weight:400">click a weekday or cell to filter</span></h2><div class="heat" id="heat"></div></div>
+<div class="card"><h2><span>Sessions</span><span id="sCount" style="text-transform:none;letter-spacing:0;font-weight:400"></span></h2><div class="tw"><table id="sess"></table></div></div>
+</main>
+<div id="tip"></div>
+<script>
+const USD=__USD__,ROWS=__DATA__;
+const $=id=>document.getElementById(id);
+const P=["#4f6bff","#8b5cf6","#ec4899","#f59e0b","#10b981","#06b6d4","#ef4444","#84cc16","#f97316","#14b8a6"],OTHER="#9aa4b8";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const n0=n=>Math.round(n).toLocaleString("de-CH"),n2=n=>n.toLocaleString("de-CH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const METRICS={credits:{f:r=>r.charged_credits,fmt:n2,u:"credits"},usd:{f:r=>r.charged_credits*USD,fmt:n=>"$"+n2(n),u:""},
+tokens:{f:r=>r.total_tokens,fmt:n0,u:"tokens"},calls:{f:()=>1,fmt:n0,u:"calls"}};
+const S={metric:"credits",hidden:new Set(),sort:["credits",-1],day:null,wd:null,hr:null,wi:null,task:null};
+const WD=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+function slot(r){const t=new Date(r.timestamp_utc);return isNaN(t)?[-1,-1]:[(t.getDay()+6)%7,t.getHours()]}
+const DIM={fMonth:["Month",r=>r.date.slice(0,7)],fDev:["Developer",r=>r.developer],fModel:["Model",r=>r.model],
+fAgent:["Agent",r=>r.agent||"(none)"],fKind:["Kind",r=>r.agent_kind||"(none)"]};
+const stored=(()=>{try{return localStorage.getItem("cau-theme")}catch(e){return null}})();
+document.documentElement.dataset.theme=stored||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+for(const id in DIM){const v=[...new Set(ROWS.map(DIM[id][1]))].sort();
+$(id).innerHTML='<option value="">All</option>'+v.map(x=>`<option>${esc(x)}</option>`).join("");$(id).onchange=render}
+const dates=ROWS.map(r=>r.date).sort();
+$("fFrom").min=$("fTo").min=dates[0];$("fFrom").max=$("fTo").max=dates[dates.length-1];
+$("fFrom").onchange=$("fTo").onchange=()=>{S.day=null;render()};$("fQ").oninput=render;
+$("fMonth").value=$("fMonth").options[$("fMonth").options.length-1].value;
+$("metric").onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.metric=m;
+[...$("metric").children].forEach(b=>b.classList.toggle("on",b.dataset.m===m));render()};
+$("theme").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";
+document.documentElement.dataset.theme=t;try{localStorage.setItem("cau-theme",t)}catch(e){}};
+$("reset").onclick=()=>{for(const id in DIM)$(id).value="";$("fFrom").value=$("fTo").value=$("fQ").value="";S.day=null;S.wd=S.hr=null;S.wi=S.task=null;S.hidden.clear();render()};
+const tip=$("tip");
+document.addEventListener("mousemove",e=>{const t=e.target.closest("[data-tip]");
+if(!t){tip.style.opacity=0;return}tip.textContent=t.dataset.tip;tip.style.opacity=1;
+tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=(e.clientY+14)+"px"});
+function filtered(skipSlot){
+const from=$("fFrom").value,to=$("fTo").value,q=$("fQ").value.trim().toLowerCase();
+return ROWS.filter(r=>Object.keys(DIM).every(id=>!$(id).value||DIM[id][1](r)===$(id).value)
+  &&(!from||r.date>=from)&&(!to||r.date<=to)&&(!S.day||r.date===S.day)&&(!S.wi||(r.wi||[]).includes(S.wi))&&(!S.task||r.task===S.task)
+    &&(skipSlot||S.wd===null||(s=>s[0]===S.wd&&(S.hr===null||s[1]===S.hr))(slot(r)))  &&(!q||(r.session_id+" "+r.model+" "+r.agent).toLowerCase().includes(q)))}
+function group(rows,k,m){const g=new Map(),f=METRICS[m||S.metric].f;
+for(const r of rows){const x=k(r);g.set(x,(g.get(x)||0)+f(r))}return[...g].sort((a,b)=>b[1]-a[1])}
+function spark(vals,color){if(vals.length<2)return"";const mx=Math.max(...vals,1e-9),w=100/(vals.length-1);
+const pts=vals.map((v,i)=>`${(i*w).toFixed(1)},${(26-v/mx*24).toFixed(1)}`).join(" ");
+return`<svg viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
+function days(rows){const ds=[...new Set(rows.map(r=>r.date))].sort();if(!ds.length)return[];
+const out=[],d=new Date(ds[0]+"T00:00:00Z"),end=new Date(ds[ds.length-1]+"T00:00:00Z");
+for(;d<=end;d.setUTCDate(d.getUTCDate()+1))out.push(d.toISOString().slice(0,10));return out}
+function bars(el,data,dim){const mx=Math.max(...data.map(d=>d[1]),1e-9),M=METRICS[S.metric],cur=$(dim)?$(dim).value:"";
+$(el).innerHTML=data.slice(0,12).map(([l,v],i)=>`<div class="row${cur===l?" sel":""}" data-dim="${dim}" data-v="${esc(l)}" data-tip="${esc(l)}: ${M.fmt(v)} ${M.u}"><span class="l">${esc(l)}</span><span class="t"><i style="width:${v/mx*100}%;background:${P[i%P.length]}"></i></span><span class="v">${M.fmt(v)}</span></div>`).join("")||'<div class="empty">No data</div>'}
+function barsSt(el,data,key){const mx=Math.max(...data.map(d=>d[1]),1e-9),M=METRICS[S.metric];
+$(el).innerHTML=data.slice(0,12).map(([l,v],i)=>`<div class="row${S[key]===l?" sel":""}" data-st="${key}" data-v="${esc(l)}" data-tip="${esc(l)}: ${M.fmt(v)} ${M.u}"><span class="l">${esc(l)}</span><span class="t"><i style="width:${v/mx*100}%;background:${P[i%P.length]}"></i></span><span class="v">${M.fmt(v)}</span></div>`).join("")||'<div class="empty">No data</div>'}
+document.addEventListener("click",e=>{
+const r=e.target.closest("[data-dim]");if(r&&$(r.dataset.dim)){const s=$(r.dataset.dim);s.value=s.value===r.dataset.v?"":r.dataset.v;render();return}
+const d=e.target.closest("[data-day]");if(d){S.day=S.day===d.dataset.day?null:d.dataset.day;render();return}
+const st=e.target.closest("[data-st]");if(st){const k=st.dataset.st;S[k]=S[k]===st.dataset.v?null:st.dataset.v;render();return}
+const hc=e.target.closest("[data-wd]");if(hc){const w=+hc.dataset.wd,h=hc.dataset.hr===undefined?null:+hc.dataset.hr;
+  if(S.wd===w&&S.hr===h){S.wd=S.hr=null}else{S.wd=w;S.hr=h}render();return}
+const lg=e.target.closest("[data-series]");if(lg){const k=lg.dataset.series;S.hidden.has(k)?S.hidden.delete(k):S.hidden.add(k);render();return}
+const th=e.target.closest("th[data-k]");if(th){const k=th.dataset.k;S.sort=[k,S.sort[0]===k?-S.sort[1]:-1];render()}});
+$("chips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;
+if(c.dataset.id==="day")S.day=null;else if(c.dataset.id==="wi"||c.dataset.id==="task")S[c.dataset.id]=null;else if(c.dataset.id==="slot")S.wd=S.hr=null;else $(c.dataset.id).value="";render()};
+$("csv").onclick=()=>{const rows=filtered(),cols=Object.keys(ROWS[0]);
+const txt=[cols.join(",")].concat(rows.map(r=>cols.map(c=>JSON.stringify(r[c]??"")).join(","))).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv"}));a.download="copilot-usage.csv";a.click()};
+function render(){
+const rows=filtered(),M=METRICS[S.metric],sum=f=>rows.reduce((a,r)=>a+r[f],0);
+const ch=sum("charged_credits"),li=sum("list_credits"),di=sum("discount_credits"),ds=days(rows);
+$("chips").innerHTML=Object.keys(DIM).filter(id=>$(id).value).map(id=>`<span class="chip" data-id="${id}">${DIM[id][0]}: ${esc($(id).value)}</span>`).join("")
+  +(S.day?`<span class="chip" data-id="day">Day: ${S.day}</span>`:"")
+  +(S.wi?`<span class="chip" data-id="wi">Work item: ${esc(S.wi)}</span>`:"")+(S.task?`<span class="chip" data-id="task">Task: ${esc(S.task)}</span>`:"")
+  +(S.wd!==null?`<span class="chip" data-id="slot">${WD[S.wd]}${S.hr===null?"":" "+S.hr+":00"}</span>`:"");
+const perDay=m=>{const g=new Map(group(rows,r=>r.date,m));return ds.map(d=>g.get(d)||0)};
+const k=[["Charged credits",n2(ch),perDay("credits")],["Charged USD","$"+n2(ch*USD),perDay("usd")],
+  ["Total tokens",n0(sum("total_tokens")),perDay("tokens")],["API calls",n0(rows.length),perDay("calls")],
+  ["Sessions",n0(new Set(rows.map(r=>r.session_id)).size),null],
+  ["Discount",n2(di)+" ("+(li?(di/li*100).toFixed(1):"0.0")+"%)",null],
+  ["Avg credits / call",n2(rows.length?ch/rows.length:0),null],
+  ["Cache hit",(()=>{const i=sum("input_tokens")+sum("cache_read_tokens")+sum("cache_write_tokens");return i?(sum("cache_read_tokens")/i*100).toFixed(1)+"%":"0%"})(),null]];
+$("kpis").innerHTML=k.map(([l,v,s],i)=>`<div class="card kpi"><span>${l}</span><b>${v}</b>${s?spark(s,P[i%P.length]):""}</div>`).join("");
+// stacked daily chart
+const tot=group(rows,r=>r.model),top=tot.slice(0,8).map(x=>x[0]),col=m=>top.includes(m)?P[top.indexOf(m)]:OTHER;
+const names=top.concat(tot.length>8?["Other"]:[]),vis=names.filter(n=>!S.hidden.has(n));
+const per=new Map(ds.map(d=>[d,{}]));
+for(const r of rows){const s=top.includes(r.model)?r.model:"Other";if(S.hidden.has(s))continue;const o=per.get(r.date);o[s]=(o[s]||0)+M.f(r)}
+const mx=Math.max(...ds.map(d=>Object.values(per.get(d)).reduce((a,b)=>a+b,0)),1e-9),W=960,H=280,L=52,B=24,T=8,pw=(W-L-8)/Math.max(ds.length,1),ph=H-B-T;
+let svg="";for(let i=0;i<=4;i++){const y=T+ph-i/4*ph;svg+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="${L-6}" y="${y+3}" text-anchor="end">${M.fmt(mx*i/4).replace(/\.00$/,"")}</text>`}
+ds.forEach((d,i)=>{let y=T+ph;const o=per.get(d),x=L+i*pw;
+  for(const s of vis){const v=o[s]||0;if(!v)continue;const h=v/mx*ph;y-=h;
+   svg+=`<rect x="${x+1}" y="${y}" width="${Math.max(pw-2,1)}" height="${h}" rx="2" fill="${s==="Other"?OTHER:col(s)}" data-tip="${d}\n${esc(s)}: ${M.fmt(v)} ${M.u}"/>`}
+  svg+=`<rect x="${x}" y="${T}" width="${pw}" height="${ph}" fill="${S.day===d?"var(--ac)":"transparent"}" opacity="${S.day===d?.12:1}" data-day="${d}" style="cursor:pointer" data-tip="${d}: ${M.fmt(Object.values(o).reduce((a,b)=>a+b,0))} ${M.u}"/>`;
+  if(ds.length<=31||i%Math.ceil(ds.length/16)===0)svg+=`<text x="${x+pw/2}" y="${H-8}" text-anchor="middle">${d.slice(5)}</text>`});
+$("daily").innerHTML=svg||'<text x="480" y="140" text-anchor="middle">No data</text>';
+$("dailyTitle").textContent=({credits:"Credits",usd:"USD",tokens:"Tokens",calls:"Calls"})[S.metric]+" per day, by model";
+$("dLegend").innerHTML=names.map(n=>`<span data-series="${esc(n)}" class="${S.hidden.has(n)?"off":""}"><i style="background:${n==="Other"?OTHER:col(n)}"></i>${esc(n)}</span>`).join("");
+// cumulative
+let acc=0;const cum=ds.map(d=>acc+=Object.values(per.get(d)).reduce((a,b)=>a+b,0)),cm=Math.max(...cum,1e-9),cw=440/Math.max(cum.length-1,1);
+const pts=cum.map((v,i)=>`${(30+i*cw).toFixed(1)},${(200-v/cm*180).toFixed(1)}`);
+$("cum").innerHTML=cum.length?`<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs>
+  <polygon points="30,200 ${pts.join(" ")} ${30+(cum.length-1)*cw},200" fill="url(#g)"/><polyline points="${pts.join(" ")}" fill="none" stroke="var(--ac)" stroke-width="2"/>
+  <text x="28" y="24" text-anchor="end">${M.fmt(cm)}</text><text x="28" y="200" text-anchor="end">0</text>`
+  +cum.map((v,i)=>`<circle cx="${30+i*cw}" cy="${200-v/cm*180}" r="6" fill="transparent" data-tip="${ds[i]}\nTotal: ${M.fmt(v)} ${M.u}"/>`).join(""):"";
+// donut
+const dt=group(rows,r=>r.model),dsum=dt.reduce((a,b)=>a+b[1],0)||1;let ang=-Math.PI/2,dsvg="";
+dt.slice(0,10).forEach(([l,v],i)=>{const a=v/dsum*Math.PI*2,x1=60+50*Math.cos(ang),y1=60+50*Math.sin(ang);ang+=a;
+  const x2=60+50*Math.cos(ang),y2=60+50*Math.sin(ang);
+  dsvg+=a>6.28?`<circle cx="60" cy="60" r="50" fill="${P[i]}"/>`:`<path d="M60 60L${x1} ${y1}A50 50 0 ${a>Math.PI?1:0} 1 ${x2} ${y2}Z" fill="${P[i]}" data-dim="fModel" data-v="${esc(l)}" style="cursor:pointer" data-tip="${esc(l)}: ${(v/dsum*100).toFixed(1)}%"/>`});
+$("donut").innerHTML=dsvg+'<circle cx="60" cy="60" r="30" fill="var(--card)"/>';
+$("donutLegend").innerHTML=dt.slice(0,10).map(([l,v],i)=>`<span data-dim="fModel" data-v="${esc(l)}"><i style="background:${P[i]}"></i>${esc(l)} ${(v/dsum*100).toFixed(1)}%</span>`).join("");
+bars("byModel",group(rows,r=>r.model),"fModel");bars("byAgent",group(rows,r=>r.agent||"(none)"),"fAgent");bars("byDev",group(rows,r=>r.developer),"fDev");
+const wg=new Map();for(const r of rows){const w=r.wi&&r.wi.length?r.wi:["(none)"],v=M.f(r)/w.length;for(const x of w)wg.set(x,(wg.get(x)||0)+v)}
+barsSt("byWi",[...wg].sort((a,b)=>b[1]-a[1]),"wi");barsSt("byTask",group(rows,r=>r.task||"(no summary)"),"task");
+const tk=[["Input",sum("input_tokens")],["Cache read",sum("cache_read_tokens")],["Cache write",sum("cache_write_tokens")],["Output",sum("output_tokens")]],tm=Math.max(...tk.map(t=>t[1]),1);
+$("byTok").innerHTML=tk.map(([l,v],i)=>`<div class="row" style="cursor:default" data-tip="${l}: ${n0(v)}"><span class="l">${l}</span><span class="t"><i style="width:${v/tm*100}%;background:${P[i]}"></i></span><span class="v">${n0(v)}</span></div>`).join("");
+// heatmap
+const hm=Array.from({length:7},()=>Array(24).fill(0));
+for(const r of filtered(true)){const[w,hr]=slot(r);if(w>=0)hm[w][hr]+=M.f(r)}
+const hx=Math.max(...hm.flat(),1e-9);let h="<div></div>"+[...Array(24).keys()].map(i=>`<div style="text-align:center">${i%3?"":i}</div>`).join("");
+WD.forEach((d,i)=>{h+=`<div data-wd="${i}" style="cursor:pointer${S.wd===i&&S.hr===null?";color:var(--ac);font-weight:700":""}">${d}</div>`+hm[i].map((v,hr)=>{const on=S.wd===i&&(S.hr===null||S.hr===hr);
+  return`<div class="c" data-wd="${i}" data-hr="${hr}" style="cursor:pointer;opacity:${v?.12+.88*v/hx:.05}${on?";outline:2px solid var(--ac)":""}" data-tip="${d} ${hr}:00 - ${M.fmt(v)} ${M.u}"></div>`}).join("")});
+$("heat").innerHTML=h;
+// sessions
+const ss=new Map();for(const r of rows){let s=ss.get(r.session_id);if(!s)ss.set(r.session_id,s={id:r.session_id,date:r.date,dev:r.developer,agent:r.agent||"",models:{},calls:0,tokens:0,credits:0,ms:0});
+  s.calls++;s.tokens+=r.total_tokens;s.credits+=r.charged_credits;s.ms+=r.duration_ms;s.models[r.model]=(s.models[r.model]||0)+1;if(r.date<s.date)s.date=r.date}
+const list=[...ss.values()].map(s=>({...s,model:Object.entries(s.models).sort((a,b)=>b[1]-a[1])[0][0]}));
+const[sk,sd]=S.sort;list.sort((a,b)=>(typeof a[sk]==="string"?a[sk].localeCompare(b[sk]):a[sk]-b[sk])*sd);
+const cols=[["id","Session","s"],["date","Date","s"],["model","Top model","s"],["calls","Calls"],["tokens","Tokens"],["credits","Credits"],["usd","USD"]];
+list.forEach(s=>s.usd=s.credits*USD);
+$("sCount").textContent=list.length+" sessions";
+$("sess").innerHTML="<tr>"+cols.map(c=>`<th data-k="${c[0]}" class="${c[2]||""}">${c[1]}${sk===c[0]?(sd>0?" \u25b2":" \u25bc"):""}</th>`).join("")+"</tr>"
+  +list.slice(0,200).map(s=>`<tr><td class="s" data-tip="${esc(s.id)}">${esc(s.id.slice(0,8))}</td><td class="s">${s.date}</td><td class="s">${esc(s.model)}</td><td>${n0(s.calls)}</td><td>${n0(s.tokens)}</td><td>${n2(s.credits)}</td><td>$${n2(s.usd)}</td></tr>`).join("");
+}
+render();
+</script></body></html>
+ 
