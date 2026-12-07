@@ -68,6 +68,8 @@ MIN_WORK_ITEM_DIGITS = 5
 PLACEHOLDER_WORK_ITEMS = {"12345", "123456", "1234567"}
 AB_TAG = re.compile(r"\bAB#(\d+)")
 AB_PBI_ARGUMENT = re.compile(r"-AB_PBI_numbers\s+[\"']?((?:AB#)?\d+(?:\s*,\s*(?:AB#)?\d+)*)", re.IGNORECASE)
+GH_ISSUE = re.compile(r"(?:https://github\.com/)?(?:(?P<owner>[\w-]+)/(?P<repo>[\w.-]+))?#(?P<number>\d+)")
+GH_ISSUE_URL = re.compile(r"https://github\.com/([\w-]+)/([\w.-]+)/issues/(\d+)")
 SHELL_TOOLS = {"powershell", "bash", "shell"}
 RELEASE_SUBJECT = re.compile(r"^chore: push (?P<solution>\S+) v(?P<version>\d+(?:\.\d+)+) to UAT\b")
 UNRELEASED = "(unreleased)"
@@ -147,6 +149,13 @@ class SessionContext:
 
 
 def valid_work_item(value: str) -> bool:
+    # Azure DevOps: at least 5 digits, not a placeholder
+    if value.startswith("AB#"):
+        return len(value) >= 8 and value not in PLACEHOLDER_WORK_ITEMS
+    # GitHub: owner/repo#number or #number format
+    if "#" in value:
+        return True
+    # Raw numbers for Azure DevOps
     return len(value) >= MIN_WORK_ITEM_DIGITS and value not in PLACEHOLDER_WORK_ITEMS
 
 
@@ -160,24 +169,52 @@ def text_values(value) -> list[str]:
     return []
 
 
+def extract_github_issues(text: str) -> list[str]:
+    """Extract GitHub issue references in formats: #123, owner/repo#123, or full URLs."""
+    issues = []
+    # Full GitHub URLs: https://github.com/owner/repo/issues/123
+    for match in GH_ISSUE_URL.finditer(text):
+        owner, repo, number = match.groups()
+        issues.append(f"{owner}/{repo}#{number}")
+    # Short format: owner/repo#123 or #123
+    for match in GH_ISSUE.finditer(text):
+        if match.group("owner") and match.group("repo"):
+            issues.append(f"{match.group('owner')}/{match.group('repo')}#{match.group('number')}")
+        elif match.group("number"):
+            # Standalone #123 (only add if not already captured by URL pattern)
+            if not any(f"#{match.group('number')}" in issue for issue in issues):
+                issues.append(f"#{match.group('number')}")
+    return issues
+
+
 def explicit_work_items(kind: str, data: dict) -> list[str]:
-    """AB# IDs the user typed, answered, or passed to a release command. System prompts and tool
-    output are ignored because they are full of example IDs."""
+    """Extract work item IDs: AB# (Azure DevOps) and # or owner/repo# (GitHub issues).
+    System prompts and tool output are ignored because they are full of example IDs."""
     found: list[str] = []
     if kind == "user.message":
-        found = AB_TAG.findall(str(data.get("content") or ""))
+        content = str(data.get("content") or "")
+        # Azure DevOps
+        found += [f"AB#{id}" for id in AB_TAG.findall(content)]
+        # GitHub issues
+        found += extract_github_issues(content)
     elif kind == "human_response.recorded":
         content = (data.get("response") or {}).get("content")
         if isinstance(content, dict):
             for key, value in content.items():
                 for text in text_values(value):
-                    found += re.findall(r"\d+", text) if "work" in key.lower() else AB_TAG.findall(text)
+                    if "work" in key.lower():
+                        found += re.findall(r"\d+", text)
+                    else:
+                        found += [f"AB#{id}" for id in AB_TAG.findall(text)]
+                        found += extract_github_issues(text)
     elif kind == "tool.execution_start" and data.get("toolName") in SHELL_TOOLS:
         for text in text_values(data.get("arguments")):
             for match in AB_PBI_ARGUMENT.findall(text):
                 found += re.findall(r"\d+", match)
             if re.search(r"\bgit\b[^\n]*\bcommit\b", text):
-                found += AB_TAG.findall(text)
+                found += [f"AB#{id}" for id in AB_TAG.findall(text)]
+            # Also extract GitHub issues from shell commands
+            found += extract_github_issues(text)
     return [item for item in found if valid_work_item(item)]
 
 def parse_timestamp(value: str | None) -> datetime | None:
