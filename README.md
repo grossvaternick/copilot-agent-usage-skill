@@ -26,6 +26,9 @@ Use this skill when you need to:
 
 Here's a sample of the usage analytics this skill provides:
 
+### Interactive Dashboard
+![Interactive Copilot agent usage dashboard with dynamic charts and analytics](./img/agent_dashboard.png)
+
 ### Monthly Overview
 ![Agent usage report - monthly totals and program discounts](./img/agent_usage.png)
 
