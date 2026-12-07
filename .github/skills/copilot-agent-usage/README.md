@@ -69,7 +69,4 @@ bundled Python reporter and should not call a pipeline or a Git write command.
 
 To enable budget alerts, add `budget.json` to the output directory with a
 `monthlyCreditsPerDeveloper` value. Azure Boards IDs explicitly mentioned during a
-session are attributed automatically. Only pass `--releases-repo` if the Git
-repository uses `chore: push <Solution> v<version> to UAT` commits for release
-attribution.
- 
+session are attributed automatically.
