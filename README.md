@@ -19,9 +19,11 @@ This repository contains a portable Copilot skill developed by Mykola Boiko for 
 
 You do not need to clone this repository or install a VS Code extension.
 
-1. Copy the entire [copilot-agent-usage](./.github/skills/copilot-agent-usage/) folder into `.github/skills/` in your destination workspace.
+1. Download the [skill ZIP](./dist/copilot-agent-usage.zip) and extract it into `.github/skills/` in your destination workspace. The archive contains the `copilot-agent-usage` folder.
 2. Open a new Copilot chat in that workspace.
 3. Run `/copilot-agent-usage`, or ask Copilot to summarize the current workspace's local token and credit usage without committing anything.
+
+Alternatively, copy the entire [copilot-agent-usage](./.github/skills/copilot-agent-usage/) source folder into `.github/skills/`.
 
 To use the skill across workspaces on the same machine, install the folder in a user skill location offered by **Chat: Open Customizations** instead.
 
